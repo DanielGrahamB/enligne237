@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Contrôle qualité</title>
+  <desc id="desc">Un produit vérifié avec une grande coche de validation.</desc>
+  <defs>
+    <linearGradient id="qbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9B4D2F"/>
+      <stop offset="1" stop-color="#241A16"/>
+    </linearGradient>
+    <filter id="qs" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#241A16" flood-opacity=".2"/></filter>
+  </defs>
+  <rect x="38" y="34" width="584" height="552" rx="86" fill="#FFFCF8"/>
+  <path d="M38 234h584v266c0 47-38 86-86 86H124c-47 0-86-39-86-86Z" fill="url(#qbg)"/>
+  <g filter="url(#qs)">
+    <rect x="131" y="96" width="300" height="374" rx="40" fill="#D8C1A6"/>
+    <rect x="154" y="119" width="254" height="286" rx="25" fill="#E8DDD0"/>
+    <rect x="184" y="153" width="194" height="124" rx="18" fill="#9B4D2F"/>
+    <path d="M218 244c36-54 63-74 112-77l35 90H202Z" fill="#B9C4AC" opacity=".88"/>
+    <rect x="184" y="307" width="146" height="12" rx="6" fill="#241A16" opacity=".68"/>
+    <rect x="184" y="333" width="194" height="9" rx="5" fill="#241A16" opacity=".22"/>
+    <rect x="184" y="354" width="168" height="9" rx="5" fill="#241A16" opacity=".22"/>
+    <circle cx="281" cy="438" r="9" fill="#241A16"/>
+  </g>
+  <g filter="url(#qs)">
+    <circle cx="456" cy="390" r="114" fill="#B9C4AC"/>
+    <circle cx="456" cy="390" r="88" fill="#FFFCF8"/>
+    <path d="m407 389 33 34 68-73" fill="none" stroke="#4F7455" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="541" cy="128" r="44" fill="#D18452"/>
+  <path d="M90 532c58-26 109-22 152 12" fill="none" stroke="#B9C4AC" stroke-width="11" stroke-linecap="round"/>
+</svg>

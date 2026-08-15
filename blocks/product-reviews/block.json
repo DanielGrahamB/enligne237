@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "enligne237/product-reviews",
+  "version": "1.0.0",
+  "title": "Avis produit",
+  "category": "enligne237",
+  "icon": "star-filled",
+  "description": "Avis, notes et formulaire WooCommerce.",
+  "textdomain": "enligne237",
+  "supports": { "html": false, "align": ["wide"] },
+  "render": "file:./render.php"
+}
+

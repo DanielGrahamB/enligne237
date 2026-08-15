@@ -1,0 +1,16 @@
+@import url("site.css");
+
+.editor-styles-wrapper {
+	background: var(--wp--preset--color--paper);
+}
+
+.editor-styles-wrapper .enligne-header,
+.editor-styles-wrapper .enligne-announcement {
+	position: relative;
+	top: auto;
+}
+
+.editor-styles-wrapper .enligne-product-card:hover {
+	transform: none;
+}
+
