@@ -107,10 +107,10 @@
       },
       "button": {
         "border": { "radius": "999px" },
-        "color": { "background": "var(--wp--preset--color--cobalt)", "text": "var(--wp--preset--color--white)" },
+        "color": { "background": "var(--wp--preset--color--coral)", "text": "var(--wp--preset--color--ink)" },
         "typography": { "fontSize": "0.9rem", "fontWeight": "750" },
         "spacing": { "padding": { "top": "0.85rem", "bottom": "0.85rem", "left": "1.35rem", "right": "1.35rem" } },
-        ":hover": { "color": { "background": "var(--wp--preset--color--ink)", "text": "var(--wp--preset--color--white)" } }
+        ":hover": { "color": { "background": "#C58F12", "text": "var(--wp--preset--color--ink)" } }
       }
     },
     "blocks": {

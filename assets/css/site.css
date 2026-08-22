@@ -4,6 +4,13 @@
 	--enligne-radius-lg: 12px;
 	--enligne-border: 1px solid var(--wp--preset--color--line);
 	--enligne-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--enligne-action-primary: var(--wp--preset--color--coral, #e2ac20);
+	--enligne-action-primary-hover: #c58f12;
+	--enligne-action-primary-text: var(--wp--preset--color--ink, #171717);
+	--enligne-action-secondary: var(--wp--preset--color--ink, #171717);
+	--enligne-action-secondary-text: var(--wp--preset--color--white, #fff);
+	--enligne-action-tertiary: var(--wp--preset--color--white, #fff);
+	--enligne-action-tertiary-text: var(--wp--preset--color--ink, #171717);
 }
 
 html {
@@ -52,6 +59,28 @@ img {
 
 .wp-block-button__link {
 	display: inline-block;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	border-color: var(--enligne-action-secondary);
+	background: var(--enligne-action-secondary);
+	color: var(--enligne-action-secondary-text);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	border-color: var(--enligne-action-primary);
+	background: var(--enligne-action-primary);
+	color: var(--enligne-action-primary-text);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background: var(--enligne-action-primary);
+	color: var(--enligne-action-primary-text);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background: var(--enligne-action-primary-hover);
+	color: var(--enligne-action-primary-text);
 }
 
 .enligne-main {
@@ -121,13 +150,13 @@ img {
 .enligne-nav__cta > .wp-block-navigation-item__content {
 	padding: 0.7rem 1rem !important;
 	border-radius: 999px;
-	background: var(--wp--preset--color--ink);
-	color: var(--wp--preset--color--white) !important;
+	background: var(--enligne-action-primary);
+	color: var(--enligne-action-primary-text) !important;
 }
 
 .enligne-nav__cta > .wp-block-navigation-item__content:hover {
-	background: var(--wp--preset--color--coral);
-	color: var(--wp--preset--color--ink) !important;
+	background: var(--enligne-action-primary-hover);
+	color: var(--enligne-action-primary-text) !important;
 }
 
 .enligne-department-bar {
@@ -251,8 +280,31 @@ img {
 .wp-block-search__button {
 	border: 0;
 	border-radius: 999px;
-	background: var(--wp--preset--color--cobalt);
-	color: var(--wp--preset--color--white);
+	background: var(--enligne-action-primary);
+	color: var(--enligne-action-primary-text);
+}
+
+.wp-block-search__button:hover {
+	background: var(--enligne-action-primary-hover);
+	color: var(--enligne-action-primary-text);
+}
+
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+	border-color: var(--enligne-action-primary);
+	background: var(--enligne-action-primary);
+	color: var(--enligne-action-primary-text);
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover {
+	border-color: var(--enligne-action-primary-hover);
+	background: var(--enligne-action-primary-hover);
+	color: var(--enligne-action-primary-text);
 }
 
 .enligne-product-description h2 {
