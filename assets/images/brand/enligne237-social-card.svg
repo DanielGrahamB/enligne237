@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Enligne237 — Équipements choisis pour durer</title>
+  <desc id="description">Social sharing image for Enligne237.</desc>
+  <rect width="1200" height="630" fill="#171717"/>
+  <path fill="#24211F" d="M0 0h1200v126H0zM0 504h1200v126H0z"/>
+  <path fill="none" stroke="#3A3531" d="M780 0v630M990 0v630M0 126h1200M0 504h1200"/>
+  <g transform="translate(86 82)">
+    <rect width="112" height="112" rx="24" fill="#FFFFFF"/>
+    <path fill="#171717" d="M25 21h62v16H43v15h36v15H43v8h44v16H25z"/>
+    <path fill="#E2AC20" d="M25 59h50l7 8H25z"/>
+    <path fill="#7C4936" d="M75 59h17l-7 8H75z"/>
+  </g>
+  <text x="86" y="316" fill="#FFFFFF" font-family="Roboto, Noto Sans, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-6"><tspan>Enligne</tspan><tspan fill="#E2AC20">237</tspan></text>
+  <path fill="#E2AC20" d="M88 342h554l24 12H88z"/>
+  <path fill="#7C4936" d="M642 342h84l-18 12h-42z"/>
+  <text x="88" y="430" fill="#FFFFFF" font-family="Roboto, Noto Sans, Arial, sans-serif" font-size="38" font-weight="650">Équipements choisis pour durer.</text>
+  <text x="88" y="475" fill="#C9C5C0" font-family="Roboto, Noto Sans, Arial, sans-serif" font-size="23">Électronique · Informatique · Accessoires · Maroua</text>
+  <circle cx="1060" cy="315" r="86" fill="#E2AC20"/>
+  <path fill="#171717" d="M1017 257h90v26h-62v24h51v25h-51v12h62v26h-90z"/>
+  <path fill="#7C4936" d="M1017 317h80l13 15h-93z"/>
+</svg>

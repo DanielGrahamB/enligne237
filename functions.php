@@ -126,6 +126,57 @@ function body_classes( array $classes ): array {
 add_filter( 'body_class', __NAMESPACE__ . '\\body_classes' );
 
 /**
+ * Render the code-owned brand in every Site Title block.
+ *
+ * The header uses the adaptive wordmark while the dark footer always uses the
+ * inverse asset. Keeping this in the theme makes deployments independent of a
+ * media-library attachment ID.
+ *
+ * @param string              $block_content Original Site Title markup.
+ * @param array<string,mixed> $block Parsed block data.
+ */
+function render_brand_wordmark( string $block_content, array $block ): string {
+	$attributes = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+	$is_inverse = 'white' === ( $attributes['textColor'] ?? '' );
+	$modifier   = $is_inverse ? 'enligne-wordmark--inverse' : 'enligne-wordmark--adaptive';
+	$label      = sprintf(
+		/* translators: %s: site name. */
+		esc_attr__( '%s — Accueil', 'enligne237' ),
+		get_bloginfo( 'name' )
+	);
+
+	return sprintf(
+		'<div class="wp-block-site-title enligne-wordmark %1$s"><a href="%2$s" rel="home" aria-label="%3$s"><span class="enligne-wordmark__image" aria-hidden="true"></span></a></div>',
+		esc_attr( $modifier ),
+		esc_url( home_url( '/' ) ),
+		esc_attr( $label )
+	);
+}
+add_filter( 'render_block_core/site-title', __NAMESPACE__ . '\\render_brand_wordmark', 10, 2 );
+
+/**
+ * Use the bundled E mark as the browser, bookmark, and mobile site icon.
+ *
+ * @param string|false $url Existing WordPress icon URL.
+ */
+function site_icon_url( $url, int $size, int $blog_id ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+	return get_template_directory_uri() . '/assets/images/brand/enligne237-icon-512.png';
+}
+add_filter( 'get_site_icon_url', __NAMESPACE__ . '\\site_icon_url', 10, 3 );
+
+/**
+ * Advertise the scalable icon and matching browser chrome colors.
+ */
+function output_brand_head_assets(): void {
+	$icon = get_template_directory_uri() . '/assets/images/brand/enligne237-icon.svg';
+	?>
+	<link rel="icon" href="<?php echo esc_url( $icon ); ?>" type="image/svg+xml">
+	<meta name="theme-color" content="#FFFFFF">
+	<?php
+}
+add_action( 'wp_head', __NAMESPACE__ . '\\output_brand_head_assets', 2 );
+
+/**
  * Explain the required component plugin without breaking the public site.
  */
 function component_plugin_notice(): void {

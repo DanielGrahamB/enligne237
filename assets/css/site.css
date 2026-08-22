@@ -33,7 +33,7 @@ body.admin-bar .enligne-header {
 }
 
 mark.has-inline-color {
-	background: transparent;
+	background-color: transparent;
 }
 
 a,
@@ -132,8 +132,26 @@ img {
 	gap: 0.7rem;
 }
 
-.enligne-brand .wp-block-site-logo img {
-	border-radius: 2px;
+.enligne-wordmark {
+	margin: 0;
+}
+
+.enligne-wordmark a {
+	display: block;
+	line-height: 0;
+	text-decoration: none;
+}
+
+.enligne-wordmark__image {
+	display: block;
+	width: clamp(8.7rem, 12vw, 10.8rem);
+	aspect-ratio: 440 / 96;
+	background: url("../images/brand/enligne237-wordmark.svg") center / contain no-repeat;
+}
+
+.enligne-wordmark--inverse .enligne-wordmark__image {
+	width: clamp(10rem, 18vw, 13rem);
+	background-image: url("../images/brand/enligne237-wordmark-light.svg");
 }
 
 .enligne-brand .wp-block-site-title a {

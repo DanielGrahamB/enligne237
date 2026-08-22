@@ -11,6 +11,12 @@ A custom, inquiry-first WordPress and WooCommerce storefront for durable electro
 
 Both the theme and component plugin are required. WordPress content and settings live in the database and are not included in a Git pull.
 
+## Brand assets
+
+The code-owned Enligne237 identity lives in `assets/images/brand/`. The header uses the black/brown wordmark, the footer uses the white-on-black version, and `enligne237-icon-512.png` supplies the browser/site icon. `enligne237-social-card.png` is the 1200 × 630 default share image; products, articles and pages with featured images automatically use their own image instead.
+
+Do not upload another logo just to make a deployment work: the shared Site Title blocks are rendered as the bundled wordmark by `functions.php`, so Git carries the same identity to local and live sites.
+
 ## 2. Local setup
 
 Requirements: WordPress 6.6+, PHP 8.1+, Node.js 20+ for development, WooCommerce and Configuration123.
