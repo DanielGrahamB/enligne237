@@ -70,7 +70,7 @@ npm run build
 
 Commit `src/`, `build/`, `package.json` and `package-lock.json`. Never commit `node_modules/`. The server does not need Node when the compiled `build/` directory is deployed. The full component checklist is in [docs/DEVELOPER-GUIDE.md](docs/DEVELOPER-GUIDE.md).
 
-Button roles are centralized in `assets/css/site.css`: `--enligne-action-primary` is yellow, `--enligne-action-secondary` is black and `--enligne-action-tertiary` is white. New call-to-action components should reuse these variables instead of introducing another button color.
+Button roles are centralized in `assets/css/site.css`: `--enligne-action-primary` is yellow, `--enligne-action-secondary` is black and `--enligne-action-tertiary` is white. White tertiary buttons reverse to black with yellow text and border on hover. New call-to-action components should reuse these variables instead of introducing another button color.
 
 ## 5. Deployment
 

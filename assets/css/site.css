@@ -83,6 +83,13 @@ img {
 	color: var(--enligne-action-primary-text);
 }
 
+.wp-block-button__link.has-white-background-color:hover,
+.wp-block-button__link.has-white-background-color:focus-visible {
+	border-color: var(--enligne-action-primary) !important;
+	background: var(--enligne-action-secondary) !important;
+	color: var(--enligne-action-primary) !important;
+}
+
 .enligne-main {
 	margin-block-start: 0;
 }
