@@ -134,7 +134,11 @@ function enligne237_seed_product( array $data ): int {
 }
 
 WP_CLI::log( 'Creating core pages…' );
-$home_id       = enligne237_seed_page( 'Accueil', 'accueil', '', 'Équipements et accessoires choisis pour leur fiabilité, disponibles à Maroua.' );
+if ( ! function_exists( 'enligne237_get_homepage_content' ) ) {
+	WP_CLI::error( 'Activate Enligne237 Components before running the starter seeder.' );
+}
+
+$home_id       = enligne237_seed_page( 'Accueil', 'accueil', enligne237_get_homepage_content(), 'Équipements et accessoires choisis pour leur fiabilité, disponibles à Maroua.' );
 $posts_page_id = enligne237_seed_page( 'Conseils', 'conseils', '', 'Guides simples pour acheter les bons équipements et les garder plus longtemps.' );
 enligne237_seed_page(
 	'Notre exigence',

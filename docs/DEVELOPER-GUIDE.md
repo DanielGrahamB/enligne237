@@ -1,80 +1,116 @@
-# Enligne 237 — developer guide
+# Enligne 237 developer guide
 
-This project is a native WordPress block theme with WooCommerce as its commerce data layer. The theme owns the design and customer experience; WooCommerce owns products, stock, product categories, reviews, and the future order/payment workflow.
+## Architecture: where a change belongs
 
-## The React-to-WordPress mental model
+This is a hybrid WordPress build. PHP owns the page shell and reliable server rendering; React owns the Gutenberg editing experience. It is not a standalone React SPA and it does not require a Node server in production.
 
-| React / Next.js idea | WordPress equivalent in this theme |
+| You want to change | Edit here |
 |---|---|
-| Design tokens | `theme.json` |
-| Root layout | `templates/*.html` |
-| Shared layout component | `parts/header.html` and `parts/footer.html` |
-| Reusable composition | `patterns/*.php` |
-| Server component | Dynamic blocks in `blocks/*/render.php` |
-| Component editor UI | `assets/js/blocks.js` |
-| Server hooks / middleware | Files in `inc/` loaded by `functions.php` |
-| CMS collection | WooCommerce products or WordPress posts |
+| Colors, font sizes, spacing tokens | `wp-content/themes/enligne237/theme.json` |
+| Shared header or navigation | `wp-content/themes/enligne237/legacy-block-theme/parts/header.html` |
+| Shared footer | `wp-content/themes/enligne237/legacy-block-theme/parts/footer.html` |
+| Global/page/template styling | `wp-content/themes/enligne237/assets/css/site.css` |
+| Homepage component editor | `wp-content/plugins/enligne237-components/src/<component>/edit.jsx` |
+| Component frontend styling | `wp-content/plugins/enligne237-components/src/<component>/style.scss` |
+| Dynamic component HTML/data | `wp-content/plugins/enligne237-components/src/<component>/render.php` |
+| Homepage default composition | `wp-content/plugins/enligne237-components/patterns/homepage.php` and `src/page-canvas/edit.jsx` |
+| Category rail labels, links and images | `wp-content/plugins/enligne237-components/src/category-showcase/render.php` |
+| Page/product/archive layout | `wp-content/themes/enligne237/*.php` and `legacy-block-theme/templates/*.html` |
+| Product quality fields | `wp-content/plugins/enligne237-components/includes/products.php` |
+| Catalogue/contact behavior | `includes/catalog-mode.php`, `includes/helpers.php`, `includes/settings.php` |
 
-## Important files
+The `legacy-block-theme` name means “preserved block markup”, not unused code. Classic PHP templates deliberately render these template and template-part files.
 
-- `theme.json` defines colors, typography, spacing, shadows, and content widths. Start here when adapting the theme for another client.
-- `assets/css/site.css` contains the visual details and responsive behavior that cannot be expressed cleanly through global styles alone.
-- `templates/front-page.html` composes the homepage from patterns and dynamic blocks.
-- `templates/single-product.html` is the product-detail route.
-- `blocks/product-grid/` queries WooCommerce and renders the reusable product cards.
-- `blocks/product-summary/` renders the product gallery, quality proof, price, stock, and contact/purchase action.
-- `inc/products.php` connects the theme to WooCommerce and adds the quality, warranty, and proof fields to the product editor.
-- `inc/settings.php` creates **Appearance → Store settings** for WhatsApp, phone, location, GA4, and catalog mode.
-- `inc/seo.php` adds descriptions, social metadata, local-business schema, and optional GA4 loading.
-- `tools/seed-site.php` is an idempotent WP-CLI starter-content utility for a new installation.
+## How React becomes a WordPress block
 
-## Editing the site without code
+1. `block.json` declares the component and its saved attributes.
+2. `index.js` registers it with `registerBlockType()` and imports `style.scss` plus `editor.scss`.
+3. `edit.jsx` is compiled into the React UI loaded by Gutenberg.
+4. A static block saves markup from `save.jsx`; a simple dynamic block uses `save: () => null` and renders with `render.php`. A dynamic container such as Page Canvas must still save `<InnerBlocks.Content />` so its nested blocks remain in the page content.
+5. `npm run build` compiles source into `build/<block-name>/` and updates `build/blocks-manifest.php`.
+6. WordPress registers compiled metadata from `build/`; production never reads JSX directly.
 
-1. Use **Products → Add product** for inventory. Add the name, real photos, price, SKU, stock, short description, full description, category, quality level, warranty, and concrete proof of quality.
-2. Use **Posts → Add post** for buying guides and search-focused content.
-3. Use **Appearance → Editor** to change global styles, templates, header/footer, or insert the bundled Enligne 237 patterns.
-4. Use **Appearance → Store settings** to enter the real contact details and GA4 measurement ID.
+Edit `src/`, not `build/`. Always rebuild after source changes. Commit the rebuilt output because IONOS shared hosting should only run PHP, not the Node development toolchain.
 
-The six starter products deliberately have no invented prices or technical specifications. Their warm studio images are AI-generated, unbranded catalog mockups stored in `assets/images/products/`; replace them with photographs of the exact stock before public launch.
+## Add a new component manually
 
-## Mobile and low-bandwidth decisions
+Create `wp-content/plugins/enligne237-components/src/promo-banner/` with these files:
 
-- The font stack starts with Roboto and Noto Sans, then falls back to the device system font. Android phones normally use their installed Roboto, so the site makes no external font request.
-- Fluid heading sizes are defined in `theme.json`; the main headline ranges from roughly 35px on a 360px phone to 58px on the current desktop layout.
-- Product grids use one column at 560px and below, two columns through tablet widths, and three columns on wider layouts.
-- Product sources are WebP, and WordPress generates 300px, 480px, 720px, 768px, 1024px, and 1200px derivatives. Keep the `srcset` and `sizes` attributes intact when editing product markup.
-- Backdrop blur is disabled below 782px to reduce rendering work on modest devices.
-- Current responsive QA targets are 360px, 768px, 1024px, and desktop. Re-test both the homepage and a product page after changing spacing, navigation, or product-card markup.
+```text
+promo-banner/
+├── block.json
+├── edit.jsx
+├── editor.scss
+├── index.js
+├── style.scss
+└── render.php       # only when server data or PHP output is needed
+```
 
-## Catalog mode now, checkout later
+Use the closest existing component as a small reference. Give the block a unique name such as `enligne237/promo-banner`, category `enligne237`, API version 3 and text domain `enligne237-components`. In `index.js`, import both styles:
 
-Catalog mode is enabled by default. It does four things:
+```js
+import { registerBlockType } from '@wordpress/blocks';
+import metadata from './block.json';
+import Edit from './edit';
+import './style.scss';
+import './editor.scss';
 
-1. Makes WooCommerce products non-purchasable.
-2. Redirects cart, checkout, and account pages back to the shop.
-3. Removes WooCommerce’s automatically injected cart/account icons.
-4. Shows a product-aware WhatsApp or contact action instead of “Add to cart.”
+registerBlockType(metadata.name, {
+    ...metadata,
+    edit: Edit,
+    save: () => null,
+});
+```
 
-When a suitable Cameroon mobile-money gateway is chosen, configure the gateway in WooCommerce and then uncheck **Catalog mode**. The existing product, stock, review, and content data will remain intact.
+If it is dynamic, add `"render": "file:./render.php"` to `block.json`. Use `get_block_wrapper_attributes()` in the renderer, sanitize attributes before use and escape output for its HTML context.
 
-## Reusing the theme for another client
+Run `npm run start`, refresh Gutenberg and insert the block. Page Canvas now permits core and third-party blocks, so a new component does not require an allow-list edit. To include it only on newly generated homepages, add it to `enligne237_get_homepage_content()` and the Page Canvas `template`. Existing pages are database content and will not change automatically; insert the block manually or run a deliberate migration.
 
-1. Change the theme metadata in `style.css` and the PHP namespace/text domain if this becomes a separately distributed product.
-2. Replace the palette and type system in `theme.json`.
-3. Replace the brand SVG artwork in `assets/images/` and the product photography in `assets/images/products/`.
-4. Adapt the block patterns and default wording.
-5. Run the seed utility on a fresh WordPress installation, then replace all sample content.
-6. Run PHP CodeSniffer with the WordPress standard and test desktop/mobile before delivery.
+## Modify an existing component
 
-## Content plan for search traffic
+1. Locate its folder under `src/`.
+2. Add or change attributes in `block.json` with safe defaults.
+3. Update `edit.jsx` so Gutenberg can edit those attributes.
+4. Update `render.php` (dynamic) or `save.jsx` (static) so the frontend matches.
+5. Update SCSS and test keyboard focus plus mobile/tablet behavior.
+6. Run both linters and a production build.
 
-Create one genuinely useful page per customer question rather than thin posts for every keyword. Strong starting topics include:
+Do not rename a published block or remove saved attributes without a Gutenberg deprecation/migration. WordPress stores block names and attributes inside page content.
 
-- how to choose a power bank in Cameroon;
-- laser vs ink printer for a small business;
-- how to identify a durable school bag;
-- what computer specifications a student actually needs;
-- how to avoid fake-capacity USB drives;
-- product maintenance in heat, dust, and unstable power conditions.
+## Content, source code and deployment
 
-Each article should link to the relevant product category, answer the question directly, use original photos when possible, and state real availability in Maroua.
+Git moves code only:
+
+- theme/plugin PHP, JSX, CSS, JSON and compiled assets move with Git;
+- pages, products, post content, block attributes, settings and users remain in MySQL;
+- media normally remains in `wp-content/uploads/`.
+
+For an empty deployed homepage, run:
+
+```bash
+wp eval-file wp-content/plugins/enligne237-components/tools/migrate-homepage.php
+```
+
+For a fresh installation, the theme seeder creates pages, sample articles, products and the editable homepage:
+
+```bash
+wp eval-file wp-content/themes/enligne237/tools/seed-site.php
+```
+
+The seeder is idempotent but it updates its starter records. Review it before using it on a site containing real content. Take a database backup before forcing any migration.
+
+## Release and troubleshooting
+
+Run locally:
+
+```bash
+cd wp-content/plugins/enligne237-components
+npm ci
+npm run lint:js
+npm run lint:css
+npm run build
+```
+
+Then verify PHP syntax and test all important routes. If Gutenberg says a block is unavailable, confirm Enligne237 Components is active and that `build/<block>/block.json`, `index.js`, `index.asset.php`, CSS and any `render.php` were committed. If the frontend changed but Gutenberg did not, hard-refresh the editor after rebuilding. If Git updated code but content is unchanged, remember that content is in the database.
+
+Catalogue mode intentionally disables checkout and redirects cart/account flows. When a payment gateway is ready, configure it in WooCommerce first, then disable catalogue mode under **Appearance → Store settings**.

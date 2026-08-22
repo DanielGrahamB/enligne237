@@ -117,10 +117,33 @@ add_action( 'init', __NAMESPACE__ . '\\register_pattern_categories' );
  * @return string[]
  */
 function body_classes( array $classes ): array {
-	$classes[] = inquiry_mode_enabled() ? 'enligne-inquiry-mode' : 'enligne-commerce-mode';
+	$inquiry_mode = function_exists( __NAMESPACE__ . '\\inquiry_mode_enabled' )
+		? inquiry_mode_enabled()
+		: true;
+	$classes[] = $inquiry_mode ? 'enligne-inquiry-mode' : 'enligne-commerce-mode';
 	return $classes;
 }
 add_filter( 'body_class', __NAMESPACE__ . '\\body_classes' );
+
+/**
+ * Explain the required component plugin without breaking the public site.
+ */
+function component_plugin_notice(): void {
+	if ( function_exists( __NAMESPACE__ . '\\get_store_settings' ) || ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+
+	echo '<div class="notice notice-warning"><p>'
+		. wp_kses_post(
+			sprintf(
+				/* translators: %s: plugin name. */
+				esc_html__( 'The %s plugin is inactive. The theme will stay online, but Enligne 237 components and store controls are unavailable.', 'enligne237' ),
+				'<strong>Enligne237 Components</strong>'
+			)
+		)
+		. '</p></div>';
+}
+add_action( 'admin_notices', __NAMESPACE__ . '\\component_plugin_notice' );
 
 /**
  * Render a block-based template file, stripping the FSE header and footer parts.

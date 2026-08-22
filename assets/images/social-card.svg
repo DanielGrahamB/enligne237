@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Enligne 237</title>
   <desc id="desc">Produits de qualité sélectionnés à Maroua, Cameroun.</desc>
-  <rect width="1200" height="630" fill="#241A16"/>
-  <circle cx="1050" cy="80" r="240" fill="#9B4D2F"/>
-  <circle cx="1130" cy="530" r="190" fill="#D18452"/>
-  <circle cx="930" cy="410" r="100" fill="#B9C4AC"/>
-  <path d="M80 82h74v74H80z" rx="18" fill="#9B4D2F"/>
-  <path d="m98 120 17 18 25-35" fill="none" stroke="#B9C4AC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="80" y="290" fill="#FFFCF8" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="98" font-weight="750" letter-spacing="-3">Enligne 237</text>
-  <text x="80" y="388" fill="#B9C4AC" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="50" font-weight="700">Achetez mieux. Gardez plus longtemps.</text>
-  <text x="80" y="482" fill="#E8DDD0" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="31">Électronique · Informatique · Accessoires · Maroua</text>
+  <rect width="1200" height="630" fill="#021225"/>
+  <circle cx="1050" cy="80" r="240" fill="#142B28"/>
+  <circle cx="1130" cy="530" r="190" fill="#FAB719"/>
+  <circle cx="930" cy="410" r="100" fill="#5C4D4F"/>
+  <path d="M80 82h74v74H80z" rx="18" fill="#5C4D4F"/>
+  <path d="m98 120 17 18 25-35" fill="none" stroke="#FAB719" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="290" fill="#FFFFFF" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="98" font-weight="750" letter-spacing="-3">Enligne 237</text>
+  <text x="80" y="388" fill="#FAB719" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="50" font-weight="700">Achetez mieux. Gardez plus longtemps.</text>
+  <text x="80" y="482" fill="#E9EEF2" font-family="Roboto, 'Noto Sans', Arial, sans-serif" font-size="31">Électronique · Informatique · Accessoires · Maroua</text>
 </svg>

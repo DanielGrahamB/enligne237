@@ -1,66 +1,100 @@
 # Enligne 237
 
-**A custom, inquiry-first WordPress storefront for quality electronics and imported goods in Cameroon.**
+A custom, inquiry-first WordPress and WooCommerce storefront for durable electronics and imported goods in Cameroon. The site uses a classic PHP theme shell plus React-powered Gutenberg components, so the homepage is visually editable in the normal page editor while products, stock and reviews remain native WooCommerce data.
 
-Enligne 237 presents carefully selected products whose durability and practical value matter more than simply offering the lowest price. The current release is a polished catalogue: customers can browse products, compare useful details, read reviews and contact the business before purchasing. WooCommerce remains the commerce foundation so checkout and Cameroon mobile-money payments can be introduced later without rebuilding the catalogue.
+## 1. What ships
 
-## 1. Project highlights
+- `enligne237` theme: templates, header/footer, design tokens, global CSS and image assets.
+- `enligne237-components` plugin: React editor components, dynamic PHP rendering, WooCommerce/store logic, SEO and catalogue mode.
+- WooCommerce: products, categories, stock, SKUs, reviews and the future checkout/payment layer.
+- Configuration123: business identity and explicitly selected public owner/contact fields.
 
-- Fully custom WordPress block theme—no purchased theme or page builder.
-- WooCommerce products, categories, stock, SKUs, reviews and future order support.
-- Catalogue mode with product-aware WhatsApp, telephone or Contact-page enquiries.
-- Responsive, low-bandwidth design using local/system fonts and optimized images.
-- Search metadata, local-business structured data and optional Google Analytics 4.
-- Reusable client and designer identity management through Configuration123.
+Both the theme and component plugin are required. WordPress content and settings live in the database and are not included in a Git pull.
 
-## 2. Architecture
+## 2. Local setup
 
-| Area | Responsibility |
-|---|---|
-| `wp-content/themes/enligne237/theme.json` | Design tokens, typography, spacing and global block styles |
-| `wp-content/themes/enligne237/templates/` | Full Site Editing page and WooCommerce layouts |
-| `wp-content/themes/enligne237/parts/` | Shared header and footer |
-| `wp-content/themes/enligne237/blocks/` | Server-rendered product, review and Configuration123 blocks |
-| `wp-content/themes/enligne237/inc/` | Theme setup, settings, SEO, reviews and WooCommerce hooks |
-| `wp-content/plugins/configuration123/` | Site identity, public-field permissions, shortcodes and structured data |
+Requirements: WordPress 6.6+, PHP 8.1+, Node.js 20+ for development, WooCommerce and Configuration123.
 
-The theme owns presentation and customer experience. WooCommerce owns commerce data. Configuration123 supplies reusable site, owner and designer information while ensuring that only explicitly selected public fields can render on the frontend.
+```bash
+cd wp-content/plugins/enligne237-components
+npm install
+npm run build
+```
 
-## 3. Local installation
+Activate WooCommerce, Configuration123, Enligne237 Components and the Enligne 237 theme. Use **Settings → Permalinks → Post name**. On a new site, seed the starter pages, articles and products:
 
-Requirements: WordPress 6.6+, PHP 8.1+ and WooCommerce. Local by WP Engine is the development environment used for this project, but any standard WordPress installation will work.
+```bash
+wp eval-file wp-content/themes/enligne237/tools/seed-site.php
+```
 
-1. Place the `enligne237` theme in `wp-content/themes/` and Configuration123 in `wp-content/plugins/`.
-2. Activate WooCommerce, Configuration123 and the Enligne 237 theme.
-3. Set WordPress permalinks to **Post name**.
-4. On a new development installation, optionally create the demonstration pages, articles and products:
+If an existing static homepage is empty, create its editable component structure with:
 
-   ```bash
-   wp eval-file wp-content/themes/enligne237/tools/seed-site.php
-   ```
+```bash
+wp eval-file wp-content/plugins/enligne237-components/tools/migrate-homepage.php
+```
 
-The seed utility is intended for a fresh local installation. Review its sample content before using it on an existing site.
+The migration preserves non-empty pages unless `force` is passed. Back up the database before forcing it.
 
-## 4. Managing the storefront
+## 3. Everyday editing
 
-- Use **Products** for names, photographs, prices, stock, categories, quality evidence and warranties.
-- Use **Posts** for practical buying advice and search-focused content.
-- Use **Configuration123** for the business name, owner, public contact details, location and designer attribution.
-- Use **Appearance → Store settings** for catalogue mode and the optional GA4 measurement ID.
-- Use **Appearance → Editor** to modify global styles, navigation, templates and reusable patterns.
+- **Pages → Accueil** edits the complete homepage composition. Select a component to change its text, imagery and controls in the right sidebar.
+- **Products** manages real inventory, images, prices, stock, categories, quality evidence, warranties and reviews.
+- **Products → Categories** manages the destinations used by the marketplace category rail. Its curated labels, order and fallback imagery live in `enligne237-components/src/category-showcase/render.php`.
+- **Posts** manages buying advice shown by the Article Grid component.
+- **Configuration123** manages the business name and public contact/location fields used by the site.
+- **Appearance → Store settings** manages catalogue mode and the optional GA4 ID.
 
-Public Configuration123 selections automatically feed the announcement bar, Contact page, footer and product enquiry actions. Empty or private fields produce no frontend output.
+Header and footer content are shared globally. Their markup currently lives in `legacy-block-theme/parts/header.html` and `legacy-block-theme/parts/footer.html`; the classic `header.php` and `footer.php` render those files.
 
-## 5. Development and deployment
+## 4. React component development
 
-Theme and plugin files can be deployed through Git. WordPress pages, products, Configuration123 values and most settings live in the database and therefore require a database migration, export/import or separate production configuration.
+React source lives in `wp-content/plugins/enligne237-components/src/<block-name>/`. A normal component contains:
 
-Before deploying, validate PHP, JavaScript, Gutenberg blocks and responsive layouts. Current responsive targets are approximately 390px mobile, 768px tablet and 1280px desktop. Keep production media in WordPress uploads and replace demonstration product imagery with photographs of the actual inventory.
+- `block.json` — name, attributes, editor/frontend assets and optional PHP renderer.
+- `index.js` — registers the block and imports both SCSS files.
+- `edit.jsx` — React UI shown in Gutenberg.
+- `style.scss` — frontend and editor styles.
+- `editor.scss` — editor-only adjustments.
+- `render.php` — optional server renderer for products, posts or settings-driven output.
 
-Additional implementation notes are available in [`wp-content/themes/enligne237/docs/DEVELOPER-GUIDE.md`](wp-content/themes/enligne237/docs/DEVELOPER-GUIDE.md).
+Run the watcher while coding and make a production build before committing:
 
-## 6. Public repository safety and licence
+```bash
+cd wp-content/plugins/enligne237-components
+npm run start
+# In a second terminal when finished:
+npm run lint:js
+npm run lint:css
+npm run build
+```
 
-Do **not** publish `wp-config.php`, database exports, `.env` files, Local diagnostic files, cache directories or production uploads. Commit the custom theme and plugin source—or configure a strict root `.gitignore` before publishing this complete WordPress directory.
+Commit `src/`, `build/`, `package.json` and `package-lock.json`. Never commit `node_modules/`. The server does not need Node when the compiled `build/` directory is deployed. The full component checklist is in [docs/DEVELOPER-GUIDE.md](docs/DEVELOPER-GUIDE.md).
 
-The custom theme and Configuration123 plugin are licensed under the GNU General Public License v2 or later. WordPress and WooCommerce retain their respective licences and trademarks.
+## 5. Deployment
+
+Deploy the theme and component plugin as two code units. If each has its own GitHub repository, pull both on IONOS:
+
+```bash
+cd ~/clickandbuilds/YourSite/wp-content/themes/enligne237
+git pull --ff-only
+cd ../../plugins/enligne237-components
+git pull --ff-only
+```
+
+Then confirm that both are active, clear any host/cache plugin cache, visit **Settings → Permalinks** and click **Save Changes**, and test `/`, `/boutique/` and one `/product/.../` URL. Do not run `npm install` on shared hosting; build locally and push the compiled files.
+
+A Git pull does not move pages, products, media, users, Configuration123 values or WordPress options. Configure those on production or migrate the database/uploads separately. Never publish `wp-config.php`, database exports, `.env` files, logs, Local runtime files or production secrets.
+
+## 6. Release checklist
+
+```bash
+cd wp-content/plugins/enligne237-components
+npm ci
+npm run lint:js
+npm run lint:css
+npm run build
+```
+
+Also lint PHP, confirm every custom block is registered, and visually test approximately 390px mobile, 768px tablet and 1280px desktop. Verify the homepage, catalogue, product reviews, contact actions, search and 404 page. Replace demonstration product data with exact inventory information before public advertising.
+
+Licensed under GPL-2.0-or-later. WordPress and WooCommerce retain their respective licences and trademarks.

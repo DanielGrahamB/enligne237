@@ -13,21 +13,21 @@
       "defaultGradients": false,
       "defaultPalette": false,
       "palette": [
-        { "name": "Espresso", "slug": "ink", "color": "#241A16" },
-        { "name": "Argile", "slug": "cobalt", "color": "#9B4D2F" },
-        { "name": "Taupe clair", "slug": "sky", "color": "#E8DDD0" },
-        { "name": "Cuivre", "slug": "coral", "color": "#D18452" },
-        { "name": "Sauge", "slug": "mint", "color": "#B9C4AC" },
-        { "name": "Sable", "slug": "sand", "color": "#D8C1A6" },
-        { "name": "Papier", "slug": "paper", "color": "#F3EDE6" },
-        { "name": "Crème", "slug": "white", "color": "#FFFCF8" },
-        { "name": "Brun grisé", "slug": "slate", "color": "#665B54" },
-        { "name": "Ligne", "slug": "line", "color": "#D5C7BA" },
-        { "name": "Sauge foncée", "slug": "success", "color": "#4F7455" }
+        { "name": "Noir doux", "slug": "ink", "color": "#171717" },
+        { "name": "Bordeaux", "slug": "cobalt", "color": "#6B3037" },
+        { "name": "Brume", "slug": "sky", "color": "#F2F4F5" },
+        { "name": "Or", "slug": "coral", "color": "#E2AC20" },
+        { "name": "Sauge pâle", "slug": "mint", "color": "#E7EEE9" },
+        { "name": "Sable clair", "slug": "sand", "color": "#F2EEE8" },
+        { "name": "Ivoire", "slug": "paper", "color": "#FAF9F7" },
+        { "name": "Blanc", "slug": "white", "color": "#FFFFFF" },
+        { "name": "Ardoise", "slug": "slate", "color": "#626262" },
+        { "name": "Ligne", "slug": "line", "color": "#E6E1DA" },
+        { "name": "Vert profond", "slug": "success", "color": "#21443A" }
       ],
       "gradients": [
-        { "name": "Espresso argile", "slug": "cobalt-glow", "gradient": "linear-gradient(135deg, #241A16 0%, #7A3E2A 100%)" },
-        { "name": "Papier chaud", "slug": "warm-paper", "gradient": "linear-gradient(135deg, #FFFCF8 0%, #D8C1A6 100%)" }
+        { "name": "Noir profond", "slug": "cobalt-glow", "gradient": "linear-gradient(135deg, #171717 0%, #292929 100%)" },
+        { "name": "Ivoire doux", "slug": "warm-paper", "gradient": "linear-gradient(135deg, #FFFFFF 0%, #F2EEE8 100%)" }
       ]
     },
     "typography": {
@@ -70,8 +70,8 @@
     "border": { "radius": true, "color": true, "style": true, "width": true },
     "shadow": {
       "presets": [
-        { "name": "Soft", "slug": "soft", "shadow": "0 16px 50px rgba(36, 26, 22, 0.10)" },
-        { "name": "Lifted", "slug": "lifted", "shadow": "0 24px 70px rgba(36, 26, 22, 0.16)" }
+        { "name": "Soft", "slug": "soft", "shadow": "0 14px 40px rgba(23, 23, 23, 0.07)" },
+        { "name": "Lifted", "slug": "lifted", "shadow": "0 22px 60px rgba(23, 23, 23, 0.13)" }
       ]
     },
     "blocks": {
@@ -81,7 +81,7 @@
     }
   },
   "styles": {
-    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+    "color": { "background": "var(--wp--preset--color--white)", "text": "var(--wp--preset--color--ink)" },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--body)",
       "fontSize": "var(--wp--preset--font-size--body)",
